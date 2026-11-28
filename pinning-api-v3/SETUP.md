@@ -81,7 +81,7 @@ pnpm deploy:prod
 
 ## 5. Setup GitHub Actions
 
-The deploy workflow reads one repository secret, `CLOUDFLARE_API_TOKEN`. Do not create it by hand: it is a per-Worker token managed in `centrifuge/ops-v3` (`cloudflare/scripts/manage-api-tokens/tokens.yaml`), and its reconciler pushes the value here. The account ID is in `wrangler.toml`, and `PINATA_JWT` is a Worker secret set with `wrangler secret put`.
+The deploy job reads one secret, `CLOUDFLARE_API_TOKEN`, from the `production` environment (deployments from `main` only). Do not create it by hand: it is a per-Worker token managed in `centrifuge/ops-v3` (`cloudflare/scripts/manage-api-tokens/tokens.yaml`), and its reconciler pushes the value there. The account ID is in `wrangler.toml`, and `PINATA_JWT` is a Worker secret set with `wrangler secret put`.
 
 Once the secret is in place, pushing to main runs the unit tests and deploys production.
 
