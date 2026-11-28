@@ -150,7 +150,7 @@ pnpm deploy        # → default environment
 
 Pushing to `main` runs the unit tests, then deploys the production Worker.
 
-The workflow needs one repository secret, `CLOUDFLARE_API_TOKEN`. It is a deploy token scoped to the `pinning-api` Worker, managed in `centrifuge/ops-v3` (`cloudflare/scripts/manage-api-tokens/tokens.yaml`), which also pushes it to this repository. The account ID is in `wrangler.toml`. `PINATA_JWT` is a Worker secret (see above), not a GitHub secret.
+The deploy job runs in the `production` environment, which accepts deployments from `main` only. Its one secret, `CLOUDFLARE_API_TOKEN`, is a deploy token scoped to the `pinning-api` Worker, managed in `centrifuge/ops-v3` (`cloudflare/scripts/manage-api-tokens/tokens.yaml`), which also pushes it to that environment. The account ID is in `wrangler.toml`. `PINATA_JWT` is a Worker secret (see above), not a GitHub secret.
 
 The `pinning.centrifuge.io` custom domain is attached by `centrifuge/ops-v3` Terraform, so the production environment in `wrangler.toml` declares no routes.
 

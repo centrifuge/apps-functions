@@ -1,0 +1,7 @@
+# Files that decide what reaches production: the deploy workflow, the Worker
+# config and the dependency set it is built from.
+/.github/                       @gpmayorga @gregory-kf @hieronx
+/pinning-api-v3/wrangler.toml   @gpmayorga @gregory-kf @hieronx
+/pinning-api-v3/package.json    @gpmayorga @gregory-kf @hieronx
+/pinning-api-v3/pnpm-lock.yaml  @gpmayorga @gregory-kf @hieronx
+/pinning-api-v3/esbuild.config.js @gpmayorga @gregory-kf @hieronx
