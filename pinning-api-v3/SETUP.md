@@ -81,13 +81,9 @@ pnpm deploy:prod
 
 ## 5. Setup GitHub Actions
 
-Add these secrets to your GitHub repository (Settings → Secrets and variables → Actions):
+The deploy workflow reads one repository secret, `CLOUDFLARE_API_TOKEN`. Do not create it by hand: it is a per-Worker token managed in `centrifuge/ops-v3` (`cloudflare/scripts/manage-api-tokens/tokens.yaml`), and its reconciler pushes the value here. The account ID is in `wrangler.toml`, and `PINATA_JWT` is a Worker secret set with `wrangler secret put`.
 
-1. `CLOUDFLARE_API_TOKEN` - Get from Cloudflare Dashboard → My Profile → API Tokens
-2. `CLOUDFLARE_ACCOUNT_ID` - Get from Cloudflare Dashboard → Workers & Pages → Account ID
-3. `PINATA_JWT` - Your Pinata JWT token
-
-Once set, pushing to main will automatically deploy.
+Once the secret is in place, pushing to main runs the unit tests and deploys production.
 
 ## API Endpoints
 
