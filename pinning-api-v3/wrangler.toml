@@ -5,6 +5,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [env.dev]
 name = "pinning-api-dev"
+account_id = "b3ed67f30e77dd69fe90702b4ddc9ce8" # Centrifuge Labs
 workers_dev = true
 compatibility_flags = ["nodejs_compat"]
 routes = [
@@ -13,10 +14,11 @@ routes = [
 
 [env.production]
 name = "pinning-api"
+account_id = "1a71ac8bbd35fd2bf390fddf66a44294" # Centrifuge Official
+workers_dev = false
 compatibility_flags = ["nodejs_compat"]
-routes = [
-  { pattern = "pinning.centrifuge.io", custom_domain = true }
-]
+# pinning.centrifuge.io is attached in centrifuge/ops-v3 Terraform. The CI
+# deploy token is scoped to this Worker and cannot manage custom domains.
 # Secrets should be set using: wrangler secret put <SECRET_NAME> --env <ENV>
 # Required secrets:
 # - PINATA_JWT
