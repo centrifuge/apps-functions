@@ -28,13 +28,13 @@
   },
   "packageManager": "pnpm@10.21.0+sha512.da3337267e400fdd3d479a6c68079ac6db01d8ca4f67572083e722775a796788a7a9956613749e000fac20d424b594f7a791a5f4e2e13581c5ef947f26968a40",
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20251111.0",
-    "@types/node": "^24.10.0",
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@types/node": "^26.6.10",
     "@vitest/ui": "^4.0.8",
-    "dotenv": "^17.2.3",
+    "dotenv": "^18.0.10",
     "esbuild": "^0.27.0",
     "tsx": "^4.20.6",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "vitest": "^4.0.8",
     "wrangler": "^4.47.0"
   },
