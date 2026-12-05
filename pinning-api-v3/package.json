@@ -39,6 +39,6 @@
     "wrangler": "^4.166.0"
   },
   "dependencies": {
-    "pinata": "^2.5.1"
+    "pinata": "^2.7.0"
   }
 }
